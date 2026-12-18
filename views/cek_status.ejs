@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Status Uji KIR - Dishub Kendal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { 
+            /* Memanggil gambar background yang sama */
+            background: url('/gambar/30.jpg') no-repeat center center fixed; 
+            background-size: cover;
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            min-height: 100vh;
+            position: relative;
+            /* Efek blur untuk menyamarkan gambar jika resolusi rendah */
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* Overlay gelap agar teks tetap kontras */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .main-card {
+            border: none;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        .card-header-gradient {
+            background: linear-gradient(135deg, #198754 0%, #0d5132 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            font-size: 1.1rem;
+        }
+
+        .btn-search {
+            border-radius: 12px;
+            padding: 12px 25px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #198754 0%, #146c43 100%);
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 135, 84, 0.4);
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #198754;
+        }
+
+        .header-text {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="text-center mb-5 header-text">
+        <h2 class="fw-bold mb-1">DISHUB KABUPATEN KENDAL</h2>
+        <p class="opacity-75">Cek Status Hasil Pengujian Kendaraan Bermotor</p>
+    </div>
+
+    <div class="main-card mx-auto" style="max-width: 700px;">
+        <div class="card-header-gradient">
+            <i class="bi bi-search mb-2" style="font-size: 2rem;"></i>
+            <h4 class="mb-0 fw-bold">PENCARIAN DATA UJI</h4>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+            <form action="/cek-status" method="POST" class="mb-4">
+                <label class="form-label fw-bold">Masukkan Nomor Polisi :</label>
+                <div class="input-group mb-3">
+                    <input type="text" name="no_polisi" class="form-control text-uppercase" placeholder="Contoh: H 1234 AD" required>
+                    <button class="btn btn-success btn-search" type="submit">
+                        CARI DATA <i class="bi bi-arrow-right-circle ms-2"></i>
+                    </button>
+                </div>
+                <small class="text-muted italic">*Gunakan spasi saat mengetik nomor polisi.</small>
+            </form>
+
+            <hr>
+
+            <% if (pesan) { %>
+                <div class="alert alert-warning border-0 shadow-sm text-center py-3" style="border-radius: 12px;">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i> <%= pesan %>
+                </div>
+            <% } %>
+
+            <% if (dataUji) { %>
+                <div class="result-box p-4 mt-4 shadow-sm">
+                    <h5 class="fw-bold mb-4 text-success border-bottom pb-2">HASIL PENGUJIAN TERAKHIR</h5>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <small class="text-muted d-block">Nama Pemilik</small>
+                            <span class="fw-bold"><%= dataUji.nama_pemilik %></span>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted d-block">No. Polisi</small>
+                            <span class="fw-bold"><%= dataUji.no_polisi %></span>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted d-block">Jenis Kendaraan</small>
+                            <span class="fw-bold"><%= dataUji.jenis_kendaraan %></span>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted d-block">Tanggal Uji</small>
+                            <span class="fw-bold text-primary"><%= new Date(dataUji.tgl_uji).toLocaleDateString('id-ID') %></span>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-3 mt-2 text-center rounded-3 <%= dataUji.hasil_uji === 'Lulus' ? 'bg-success text-white' : 'bg-danger text-white' %>">
+                                <small class="d-block opacity-75">STATUS KELULUSAN</small>
+                                <h3 class="fw-bold mb-0 text-uppercase"><%= dataUji.hasil_uji %></h3>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-3 text-center">
+                            <div class="p-2 border border-success rounded-3">
+                                <small class="text-muted d-block">Masa Berlaku Hingga:</small>
+                                <span class="fw-bold text-success"><%= new Date(dataUji.masa_berlaku).toLocaleDateString('id-ID') %></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+            <div class="text-center mt-4">
+                <a href="/" class="text-decoration-none text-muted">
+                    <i class="bi bi-house-door me-1"></i> Kembali ke Beranda
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

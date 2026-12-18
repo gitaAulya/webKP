@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Uji KIR Kendal - Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        body {
+            /* Menggunakan gambar 30.jpg agar seragam dan diberi blur agar tidak burik */
+            background: linear-gradient(rgba(0, 31, 63, 0.7), rgba(0, 31, 63, 0.7)), 
+                        url('/gambar/30.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            backdrop-filter: blur(5px);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.05) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        .section-title {
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: -0.5px;
+        }
+
+        /* Styling Form di dalam Card */
+        .form-control {
+            border-radius: 10px;
+            padding: 10px 15px;
+            border: 1px solid #e0e0e0;
+            background: #f8f9fa;
+        }
+
+        .form-control:focus {
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+        }
+
+        /* Styling Tabel agar Mewah */
+        .table-container {
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .table thead {
+            background: #001f3f;
+            color: white;
+        }
+
+        .table thead th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            padding: 15px;
+            border: none;
+        }
+
+        .badge-nopol {
+            background: #222;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-family: 'Monaco', monospace;
+            font-size: 0.9rem;
+            border: 2px solid #444;
+            display: inline-block;
+        }
+
+        /* Tombol Aksi */
+        .btn-action {
+            border-radius: 8px;
+            margin: 0 2px;
+            transition: 0.2s;
+        }
+        
+        .btn-action:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-link-custom {
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .nav-link-custom:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/admin">
+    <img src="/gambar/dishub.png" alt="Logo Dishub" width="50" class="me-3"> 
+    <div>
+        <span class="d-block lh-1">DINAS PERHUBUNGAN </span>
+        <small class="fw-normal opacity-75" style="font-size: 10px;">KABUPATEN KENDAL</small>
+    </div>
+</a>
+            <div class="navbar-nav ms-auto flex-row align-items-center">
+                <a href="/admin/pendaftaran" class="nav-link-custom me-3 small d-flex align-items-center">
+                    <i class="bi bi-bell-fill me-2"></i> Verifikasi Pendaftar
+                </a>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white text-decoration-none dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle me-1"></i> <%= user.username %>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 12px;">
+                        <li><a class="dropdown-item text-danger" href="/logout"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <h2 class="section-title mb-1">Manajemen Data Kendaraan</h2>
+                <p class="text-white-50">Kelola aset dan riwayat pengujian kendaraan bermotor</p>
+            </div>
+        </div>
+
+        <div class="card glass-card mb-5 border-0 shadow-lg">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3 text-primary"><i class="bi bi-plus-circle-fill me-2"></i>Registrasi Kendaraan Baru</h6>
+                <form action="/tambah" method="POST" class="row g-3">
+                    <div class="col-md-2">
+                        <label class="small fw-bold">No Polisi</label>
+                        <input type="text" name="no_polisi" class="form-control text-uppercase" placeholder="H 1234 AD" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="small fw-bold">Jenis Kendaraan</label>
+                        <input type="text" name="jenis_kendaraan" class="form-control" placeholder="Contoh: Truk Engkel" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="small fw-bold">Nama Pemilik</label>
+                        <input type="text" name="nama_pemilik" class="form-control" placeholder="Nama Lengkap" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="small fw-bold">Tahun</label>
+                        <input type="number" name="tahun_kendaraan" class="form-control" placeholder="2020" required>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2 shadow-sm">
+                            <i class="bi bi-save me-1"></i> Simpan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card glass-card shadow-lg border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">No Polisi</th>
+                                <th>Jenis Kendaraan</th>
+                                <th>Nama Pemilik</th>
+                                <th>Tahun Kendaraan</th>
+                                <th class="text-center">Aksi Manajemen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (kendaraan.length > 0) { %>
+                                <% kendaraan.forEach(k => { %>
+                                <tr>
+                                    <td class="ps-4">
+                                        <span class="badge-nopol"><%= k.no_polisi %></span>
+                                    </td>
+                                    <td><span class="fw-bold text-dark"><%= k.jenis_kendaraan %></span></td>
+                                    <td><%= k.nama_pemilik %></td>
+                                    <td><span class="badge bg-light text-dark border"><%= k.tahun_kendaraan %></span></td>
+                                    <td class="text-center px-4">
+                                        <div class="d-flex justify-content-center">
+                                            <a href="/uji/<%= k.id_kendaraan %>" class="btn btn-info btn-sm btn-action text-white px-3" title="Input Hasil Uji">
+                                                <i class="bi bi-clipboard2-check me-1"></i> Uji KIR
+                                            </a>
+                                            <a href="/edit/<%= k.id_kendaraan %>" class="btn btn-warning btn-sm btn-action px-3" title="Ubah Data">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                            <a href="/hapus/<%= k.id_kendaraan %>" class="btn btn-danger btn-sm btn-action px-3" 
+                                               onclick="return confirm('Hapus data <%= k.no_polisi %>?')" title="Hapus Data">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">
+                                        <i class="bi bi-folder-x fs-1 text-muted d-block mb-2"></i>
+                                        <p class="text-muted fw-bold">Database Kosong</p>
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="text-center mt-5 mb-4">
+            <p class="text-white-50 small mb-0">Sistem Informasi Manajemen Pengujian Kendaraan Bermotor</p>
+            <strong class="text-white">Dinas Perhubungan Kabupaten Kendal &copy; 2026</strong>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

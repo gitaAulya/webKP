@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Mandiri Uji KIR - Dishub Kendal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { 
+            background: url('/gambar/30.jpg') no-repeat center center fixed; 
+    background-size: cover;
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    position: relative;
+    /* Tambahkan baris ini */
+    backdrop-filter: blur(8px); 
+    -webkit-backdrop-filter: blur(8px);
+        }
+        .main-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .card-header-gradient {
+            background: linear-gradient(135deg, #0d6efd 0%, #0042a5 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border: none;
+        }
+        /* Style untuk Stepper Wireframe */
+        .stepper-wrapper {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eef2f7;
+            padding: 20px 0;
+        }
+        .step-item { text-align: center; position: relative; }
+        .step-icon {
+            width: 35px;
+            height: 35px;
+            background: #fff;
+            border: 2px solid #dee2e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: bold;
+            color: #6c757d;
+        }
+        .step-item.active .step-icon {
+            background: #0d6efd;
+            border-color: #0d6efd;
+            color: white;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        }
+        
+        .form-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0d6efd;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eef2f7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #dce1e7;
+            background-color: #fcfdfe;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+            border-color: #0d6efd;
+            background-color: #fff;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.3);
+        }
+        .btn-cek-status {
+            border: 2px solid #0d6efd;
+            color: #0d6efd;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-cek-status:hover {
+            background: #0d6efd;
+            color: white;
+        }
+        .info-alert {
+            background-color: #f0f7ff;
+            border: 1px solid #cce3ff;
+            border-radius: 12px;
+            color: #004c99;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold mb-1">DISHUB KABUPATEN KENDAL</h2>
+        <p class="text-muted">Sistem Informasi Pendaftaran Uji Berkala Kendaraan Bermotor</p>
+    </div>
+
+    <div class="main-card shadow-lg mx-auto" style="max-width: 900px;">
+        <div class="card-header-gradient">
+            <i class="bi bi-clipboard-check mb-2" style="font-size: 2.5rem;"></i>
+            <h4 class="mb-0 fw-bold">FORM PENDAFTARAN UJI KIR</h4>
+        </div>
+
+        <div class="stepper-wrapper">
+            <div class="row g-0">
+                <div class="col-4 step-item active">
+                    <div class="step-icon">1</div>
+                    <small class="fw-bold text-primary">Isi Data</small>
+                </div>
+                <div class="col-4 step-item">
+                    <div class="step-icon">2</div>
+                    <small class="text-muted">Verifikasi</small>
+                </div>
+                <div class="col-4 step-item">
+                    <div class="step-icon">3</div>
+                    <small class="text-muted">Datang Uji</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+            <% if (pesan) { %>
+                <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mb-4" role="alert" style="border-radius: 15px;">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill me-3" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <strong>Berhasil!</strong> <%= pesan %>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <% } %>
+
+            <form action="/daftar/kirim" method="POST">
+                
+                <div class="form-section-title">
+                    <i class="bi bi-person-badge"></i> Data Pemilik / Pemohon
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Nama Lengkap Pemohon</label>
+                        <input type="text" name="nama_pemohon" class="form-control" placeholder="Masukkan nama sesuai STNK" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Nomor WhatsApp</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0 text-success"><i class="bi bi-whatsapp"></i></span>
+                            <input type="text" name="nomor_hp" class="form-control border-start-0" placeholder="08xxxxxxxxxx" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-title">
+                    <i class="bi bi-truck"></i> Data Kendaraan & Layanan
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Nomor Polisi</label>
+                        <input type="text" name="no_polisi" class="form-control text-uppercase" placeholder="H 1234 AD" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Jenis Kendaraan</label>
+                        <select name="jenis_kendaraan" class="form-select" required>
+                            <option value="" disabled selected>-- Pilih Jenis --</option>
+                            <option value="Truk">Truk</option>
+                            <option value="Bus">Bus</option>
+                            <option value="Mobil Barang">Mobil Barang</option>
+                            <option value="Angkot">Angkot</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Jenis Layanan</label>
+                        <select name="jenis_layanan" class="form-select" required>
+                            <option value="" disabled selected>-- Pilih Layanan --</option>
+                            <option value="Uji Berkala Pertama">Uji Berkala Pertama</option>
+                            <option value="Uji Berkala Lanjutan">Uji Berkala Lanjutan</option>
+                            <option value="Numpang Uji Masuk">Numpang Uji Masuk</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Alamat Lengkap</label>
+                    <textarea name="alamat" class="form-control" rows="3" placeholder="Alamat domisili saat ini" required></textarea>
+                </div>
+
+                <div class="row g-4 mb-5 align-items-center">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Rencana Tanggal Datang Uji</label>
+                        <input type="date" name="rencana_tgl_uji" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-alert p-3 d-flex align-items-start gap-2 shadow-sm">
+                            <i class="bi bi-info-circle-fill"></i>
+                            <small>Harap membawa STNK asli, Buku Uji (BLU-e), dan KTP pemilik saat pemeriksaan.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-3 mt-5">
+                    <button type="submit" class="btn btn-primary btn-submit text-uppercase">
+                        Kirim Pendaftaran Sekarang <i class="bi bi-send ms-2"></i>
+                    </button>
+                    
+                    <a href="/cek-status" class="btn btn-cek-status text-uppercase">
+                         Cek Status Hasil Uji <i class="bi bi-search ms-2"></i>
+                    </a>
+
+                    <div class="text-center mt-2">
+                        <a href="/login" class="text-decoration-none text-muted small"><i class="bi bi-lock me-1"></i> Area Petugas Admin</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="text-center mt-4 text-muted small">
+        &copy; 2026 Dinas Perhubungan Kabupaten Kendal
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
